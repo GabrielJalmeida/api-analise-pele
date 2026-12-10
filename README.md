@@ -5,11 +5,11 @@
 <h1 align="center">Lumina Skin API</h1>
 
 <p align="center">
-  <strong>Análise cosmética com IA, recomendação determinística e gerenciamento completo de catálogo.</strong>
+  <strong>Cosmetic analysis with AI, deterministic recommendation and complete catalog management.</strong>
 </p>
 
 <p align="center">
-  Uma aplicação full stack construída para transformar informações sobre a pele em uma experiência estruturada de análise e recomendação de produtos.
+  A full stack application built to transform information about the skin into a structured product analysis and recommendation experience.
 </p>
 
 <p align="center">
@@ -22,158 +22,158 @@
 </p>
 
 <p align="center">
-  <a href="#-visão-geral">Visão geral</a> •
-  <a href="#-como-funciona">Como funciona</a> •
-  <a href="#-funcionalidades">Funcionalidades</a> •
-  <a href="#-arquitetura">Arquitetura</a> •
-  <a href="#-executando-localmente">Instalação</a> •
-  <a href="#-qualidade-e-validação">Validação</a>
+  <a href="#-overview">Overview</a> •
+  <a href="#-how-it-works">How it works</a> •
+  <a href="#-features">Features</a> •
+  <a href="#-architecture">Architecture</a> •
+  <a href="#-running-locally">Installation</a> •
+  <a href="#-quality-and-validation">Validation</a>
 </p>
 
 ---
 
-## ✨ Visão geral
+## ✨ Overview
 
-O **Lumina Skin** nasceu como uma API de análise cosmética e evoluiu para uma aplicação full stack composta por três partes independentes:
+**Lumina Skin** was born as a cosmetic analysis API and evolved into a full stack application composed of three independent parts:
 
-| Componente          | Papel                                                                   |
+| Component          | Role                                                                   |
 | ------------------- | ----------------------------------------------------------------------- |
-| **API FastAPI**     | Processa análises, catálogo, recomendações, pedidos e regras de negócio |
-| **Frontend Lumina** | Demonstra a experiência completa para o usuário final                   |
-| **Skin Admin**      | Permite administrar catálogo, imagens, importações e pedidos            |
+| **FastAPI API**     | Processes analyses, catalog, recommendations, orders and business rules |
+| **Lumina Frontend** | Demonstrates the complete experience for the end user                   |
+| **Skin Admin**      | Allows administering catalog, images, imports and orders            |
 
-O núcleo do projeto é a **API**.
-O frontend e o painel administrativo são clientes HTTP independentes e podem ser substituídos por outras interfaces.
+The core of the project is the **API**.
+The frontend and the administrative panel are independent HTTP clients and can be replaced by other interfaces.
 
-> **A IA interpreta. A API decide.**
+> **AI interprets. The API decides.**
 >
-> Os modelos de IA ajudam a transformar fotografia ou descrição textual em informações estruturadas sobre a pele.
-> A escolha dos produtos permanece sob responsabilidade de regras determinísticas e testáveis no backend.
+> AI models help transform a photograph or textual description into structured information about the skin.
+> The choice of products remains the responsibility of deterministic and testable rules in the backend.
 
-Isso evita deixar toda a lógica de recomendação nas mãos de um modelo generativo.
+This avoids leaving all the recommendation logic in the hands of a generative model.
 
 ---
 
-## 🧠 Como funciona
+## 🧠 How it works
 
-O usuário pode iniciar a análise de três maneiras:
+The user can start the analysis in three ways:
 
-* 📷 enviar uma fotografia;
-* ✍️ descrever características da pele;
-* 🎯 informar diretamente um perfil já conhecido, sem utilizar IA.
+* 📷 send a photograph;
+* ✍️ describe skin characteristics;
+* 🎯 directly provide an already known profile, without using AI.
 
 ```mermaid
 flowchart LR
-    U["Usuário"] --> F["Frontend Lumina"]
-    A["Administrador"] --> ADM["Skin Admin"]
+    U["User"] --> F["Lumina Frontend"]
+    A["Administrator"] --> ADM["Skin Admin"]
 
     F --> API["FastAPI"]
     ADM --> API
 
     API --> AI["Gemini / OpenAI / Claude"]
-    API --> ENGINE["Motor de recomendação"]
+    API --> ENGINE["Recommendation engine"]
     API --> DB["SQLite"]
-    API --> MEDIA["Mídias"]
+    API --> MEDIA["Media"]
 
-    AI --> PROFILE["Perfil estruturado"]
+    AI --> PROFILE["Structured profile"]
     PROFILE --> ENGINE
-    ENGINE --> PRODUCTS["Produtos compatíveis"]
+    ENGINE --> PRODUCTS["Compatible products"]
 ```
 
-### Fluxo de recomendação
+### Recommendation flow
 
 ```text
-Foto / texto / perfil
+Photo / text / profile
         │
         ▼
-Características da pele
+Skin characteristics
         │
         ▼
-Validação da API
+API validation
         │
         ▼
-Regras determinísticas
+Deterministic rules
         │
         ▼
-Produtos compatíveis
+Compatible products
 ```
 
-A IA **não escolhe diretamente os produtos**.
+AI **does not directly choose the products**.
 
-Ela atua na interpretação de informações não estruturadas. Depois disso, o backend assume o controle da decisão.
+It acts in interpreting unstructured information. After that, the backend takes control of the decision.
 
 ---
 
-## 🚀 Funcionalidades
+## 🚀 Features
 
-### 🔬 Análise da pele
+### 🔬 Skin analysis
 
-* análise por fotografia;
-* análise por descrição textual;
-* perfil informado diretamente sem uso de IA;
-* tratamento de informações insuficientes;
-* validação de conteúdo fora do domínio;
-* combinação de informações entre fotografia e texto;
-* confirmação quando diferentes fontes apresentam resultados divergentes;
-* proteção contra imagens inadequadas;
-* processamento e sanitização das imagens antes do envio ao provedor de IA.
+* analysis by photograph;
+* analysis by textual description;
+* profile provided directly without using AI;
+* handling of insufficient information;
+* validation of out-of-domain content;
+* combination of information between photograph and text;
+* confirmation when different sources present divergent results;
+* protection against inappropriate images;
+* processing and sanitization of images before sending them to the AI provider.
 
-### 🧴 Recomendação de produtos
+### 🧴 Product recommendation
 
-* recomendação baseada no perfil identificado;
-* regras determinísticas e reproduzíveis;
-* produtos filtrados por disponibilidade e compatibilidade;
-* organização por categorias;
-* justificativas de compatibilidade;
-* preços e disponibilidade consultados diretamente no backend.
+* recommendation based on the identified profile;
+* deterministic and reproducible rules;
+* products filtered by availability and compatibility;
+* organization by categories;
+* compatibility justifications;
+* prices and availability queried directly in the backend.
 
-### 📦 Catálogo
+### 📦 Catalog
 
-* cadastro de produtos;
-* edição;
-* busca e filtros;
-* ativação e desativação lógica;
-* controle de estoque;
-* categorias;
-* tipos de pele compatíveis;
-* indicação para pele sensível;
-* indicação para espinhas;
-* imagens de produtos;
-* armazenamento e processamento automático de mídia.
+* product registration;
+* editing;
+* search and filters;
+* logical activation and deactivation;
+* inventory control;
+* categories;
+* compatible skin types;
+* indication for sensitive skin;
+* indication for pimples;
+* product images;
+* automatic media storage and processing.
 
-### 📥 Importação em lote
+### 📥 Bulk import
 
-O Skin Admin também oferece importação de catálogo através de:
+Skin Admin also offers catalog import through:
 
 * CSV;
 * XLSX;
-* texto estruturado com auxílio de IA.
+* structured text with AI assistance.
 
-Toda importação possui uma etapa de **prévia antes da confirmação**.
+Every import has a **preview step before confirmation**.
 
-### 🧾 Pedidos demonstrativos
+### 🧾 Demonstration orders
 
-O frontend permite montar uma rotina de produtos e registrar pedidos demonstrativos.
+The frontend allows assembling a product routine and recording demonstration orders.
 
-O backend:
+The backend:
 
-* recalcula preços;
-* verifica disponibilidade;
-* mantém histórico;
-* utiliza identificadores de cliente;
-* trabalha com consentimento;
-* permite exclusão do histórico;
-* possui política de retenção.
+* recalculates prices;
+* checks availability;
+* maintains history;
+* uses customer identifiers;
+* works with consent;
+* allows deleting the history;
+* has a retention policy.
 
-> O projeto não implementa pagamento real.
+> The project does not implement real payment.
 
 ---
 
-## 🖥️ Frontend Lumina
+## 🖥️ Lumina Frontend
 
-Aplicação criada para demonstrar como a API pode ser utilizada em uma experiência real voltada ao usuário.
+Application created to demonstrate how the API can be used in a real user-facing experience.
 
-**Tecnologias:**
+**Technologies:**
 
 * React;
 * TypeScript;
@@ -181,67 +181,67 @@ Aplicação criada para demonstrar como a API pode ser utilizada em uma experiê
 * Tailwind CSS;
 * Motion.
 
-Entre os fluxos disponíveis estão:
+Among the available flows are:
 
-* escolha do tipo de análise;
-* upload de fotografia;
-* análise textual;
-* perfil manual;
-* visualização dos resultados;
-* recomendações;
-* criação de rotina;
-* pedidos demonstrativos;
-* histórico.
+* choice of analysis type;
+* photograph upload;
+* textual analysis;
+* manual profile;
+* viewing results;
+* recommendations;
+* routine creation;
+* demonstration orders;
+* history.
 
 ---
 
 ## ⚙️ Skin Admin
 
-Painel administrativo executado diretamente no navegador.
+Administrative panel executed directly in the browser.
 
-**Tecnologias:**
+**Technologies:**
 
 * React;
 * TypeScript;
 * Vite;
 * Ant Design.
 
-Permite:
+It allows:
 
-* gerenciar produtos;
-* pesquisar e filtrar catálogo;
-* alterar estoque;
-* cadastrar e substituir imagens;
-* ativar e desativar produtos;
-* importar produtos em lote;
-* revisar prévias de importação;
-* consultar pedidos demonstrativos.
+* managing products;
+* searching and filtering the catalog;
+* changing inventory;
+* registering and replacing images;
+* activating and deactivating products;
+* importing products in bulk;
+* reviewing import previews;
+* querying demonstration orders.
 
-O painel se comunica exclusivamente com a API através da variável:
+The panel communicates exclusively with the API through the variable:
 
 ```env
 VITE_API_URL=http://127.0.0.1:8000
 ```
 
-Credenciais e configurações dos provedores de IA **nunca ficam no frontend ou no painel administrativo**.
+AI provider credentials and settings **never stay in the frontend or in the administrative panel**.
 
 ---
 
-## 🏗️ Arquitetura
+## 🏗️ Architecture
 
 ```text
 api-analise-pele/
 │
-├── main.py                     # Aplicação FastAPI
-├── config.py                   # Configurações
-├── models.py                   # Modelos Pydantic
-├── database.py                 # Conexão SQLite
-├── services.py                 # Regras de recomendação
-├── ai_service.py               # Orquestração da IA
-├── ai_providers.py             # Provedores Gemini/OpenAI/Claude
-├── order_service.py            # Regras de pedidos
-├── product_image_service.py    # Processamento de imagens
-├── catalog_import_service.py   # Importação de catálogo
+├── main.py                     # FastAPI application
+├── config.py                   # Settings
+├── models.py                   # Pydantic models
+├── database.py                 # SQLite connection
+├── services.py                 # Recommendation rules
+├── ai_service.py               # AI orchestration
+├── ai_providers.py             # Gemini/OpenAI/Claude providers
+├── order_service.py            # Order rules
+├── product_image_service.py    # Image processing
+├── catalog_import_service.py   # Catalog import
 │
 ├── routers/
 │   ├── analise.py
@@ -251,11 +251,11 @@ api-analise-pele/
 │   ├── importacao.py
 │   └── pedidos.py
 │
-├── frontend/                   # Interface pública Lumina
+├── frontend/                   # Lumina public interface
 ├── admin/                      # Skin Admin
-├── media/                      # Imagens do catálogo
-├── tests/                      # Testes automatizados
-├── docs/                       # Documentação complementar
+├── media/                      # Catalog images
+├── tests/                      # Automated tests
+├── docs/                       # Complementary documentation
 │
 ├── criar_banco.py
 ├── popular_catalogo.py
@@ -268,103 +268,103 @@ api-analise-pele/
 
 ## 🛠️ Stack
 
-| Área                         | Tecnologias                                   |
+| Area                         | Technologies                                   |
 | ---------------------------- | --------------------------------------------- |
 | **Backend**                  | Python, FastAPI, Pydantic, Uvicorn            |
-| **Banco**                    | SQLite                                        |
-| **IA**                       | Gemini, OpenAI e Anthropic Claude             |
-| **Processamento de imagens** | Pillow                                        |
+| **Database**                    | SQLite                                        |
+| **AI**                       | Gemini, OpenAI and Anthropic Claude             |
+| **Image processing** | Pillow                                        |
 | **Frontend**                 | React, TypeScript, Vite, Tailwind CSS, Motion |
 | **Admin**                    | React, TypeScript, Vite, Ant Design           |
-| **Testes**                   | Pytest                                        |
+| **Tests**                   | Pytest                                        |
 | **CI**                       | GitHub Actions                                |
 
 ---
 
-## 🧪 Qualidade e validação
+## 🧪 Quality and validation
 
-A versão `4.0.0` foi validada antes da publicação.
+Version `4.0.0` was validated before publication.
 
-| Validação                       | Resultado                |
+| Validation                       | Result                |
 | ------------------------------- | ------------------------ |
-| Testes automatizados do backend | ✅ **59 testes passando** |
-| Compilação Python               | ✅                        |
-| Build do Frontend Lumina        | ✅                        |
-| Build do Skin Admin             | ✅                        |
+| Backend automated tests | ✅ **59 tests passing** |
+| Python compilation               | ✅                        |
+| Lumina Frontend build        | ✅                        |
+| Skin Admin build             | ✅                        |
 | TypeScript                      | ✅                        |
-| Validação de whitespace do Git  | ✅                        |
-| GitHub Actions                  | ✅ Configurado            |
+| Git whitespace validation  | ✅                        |
+| GitHub Actions                  | ✅ Configured            |
 
-O repositório possui também um workflow de CI que executa validações automaticamente.
+The repository also has a CI workflow that runs validations automatically.
 
 ```text
 .github/workflows/ci.yml
 ```
 
-Para executar os testes localmente:
+To run the tests locally:
 
 ```powershell
 python -m pytest -v --basetemp=.pytest-build-temp
 ```
 
-Mais informações:
+More information:
 
 [docs/RELATORIO_VALIDACAO.md](docs/RELATORIO_VALIDACAO.md)
 
 ---
 
-## 💻 Executando localmente
+## 💻 Running locally
 
-### Requisitos
+### Requirements
 
-Antes de começar, tenha instalado:
+Before starting, have installed:
 
-* Python 3.12 ou superior;
+* Python 3.12 or higher;
 * Node.js LTS;
 * npm.
 
 <details>
-<summary><strong>1. Iniciar a API</strong></summary>
+<summary><strong>1. Start the API</strong></summary>
 
 <br>
 
-Na raiz do projeto:
+At the project root:
 
 ```powershell
 python -m venv .venv
 ```
 
-Ative o ambiente virtual:
+Activate the virtual environment:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Instale as dependências:
+Install the dependencies:
 
 ```powershell
 python -m pip install -r requirements-dev.txt
 ```
 
-Crie seu arquivo de configuração:
+Create your configuration file:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Crie o banco:
+Create the database:
 
 ```powershell
 python criar_banco.py
 ```
 
-Opcionalmente, carregue o catálogo fictício:
+Optionally, load the fictitious catalog:
 
 ```powershell
 python popular_catalogo.py --aplicar
 ```
 
-Inicie a API:
+Start the API:
 
 ```powershell
 uvicorn main:app --reload
@@ -385,11 +385,11 @@ http://127.0.0.1:8000/docs
 </details>
 
 <details>
-<summary><strong>2. Iniciar o Frontend Lumina</strong></summary>
+<summary><strong>2. Start the Lumina Frontend</strong></summary>
 
 <br>
 
-Em outro terminal:
+In another terminal:
 
 ```powershell
 cd frontend
@@ -398,16 +398,16 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-O Vite exibirá no terminal o endereço local utilizado.
+Vite will display in the terminal the local address used.
 
 </details>
 
 <details>
-<summary><strong>3. Iniciar o Skin Admin</strong></summary>
+<summary><strong>3. Start Skin Admin</strong></summary>
 
 <br>
 
-Com a API já funcionando:
+With the API already running:
 
 ```powershell
 cd admin
@@ -426,9 +426,9 @@ VITE_API_URL=http://127.0.0.1:8000
 
 ---
 
-## 🤖 Provedores de IA
+## 🤖 AI providers
 
-A API possui suporte a múltiplos provedores.
+The API supports multiple providers.
 
 ```env
 AI_PROVIDER=gemini
@@ -438,9 +438,9 @@ OPENAI_API_KEY=
 ANTHROPIC_API_KEY=
 ```
 
-Somente a chave correspondente ao provedor ativo é necessária.
+Only the key corresponding to the active provider is necessary.
 
-Também é possível configurar os modelos através das variáveis:
+It is also possible to configure the models through the variables:
 
 ```env
 GEMINI_MODEL=
@@ -448,39 +448,39 @@ OPENAI_MODEL=
 ANTHROPIC_MODEL=
 ```
 
-> Catálogo, perfil direto e recomendações determinísticas continuam funcionando sem uma chave de IA.
+> Catalog, direct profile and deterministic recommendations continue to work without an AI key.
 
 ---
 
-## 🔌 Principais rotas
+## 🔌 Main routes
 
 <details>
-<summary><strong>Ver endpoints</strong></summary>
+<summary><strong>View endpoints</strong></summary>
 
 <br>
 
-| Método   | Endpoint                         | Função                    |
+| Method   | Endpoint                         | Function                    |
 | -------- | -------------------------------- | ------------------------- |
-| `GET`    | `/status`                        | Status e versão da API    |
-| `GET`    | `/produtos`                      | Listagem e filtros        |
-| `POST`   | `/produto`                       | Cadastro de produto       |
-| `PATCH`  | `/produto/{id}`                  | Atualização ou reativação |
-| `DELETE` | `/produto/{id}`                  | Desativação lógica        |
-| `POST`   | `/produtos/imagem`               | Upload de imagem          |
-| `DELETE` | `/produtos/imagem`               | Remoção de imagem         |
-| `POST`   | `/produtos/importacao/arquivo`   | Prévia CSV/XLSX           |
-| `POST`   | `/produtos/importacao/ia`        | Prévia através de IA      |
-| `POST`   | `/produtos/importacao/confirmar` | Confirma importação       |
-| `POST`   | `/perfil-pele`                   | Perfil sem IA             |
-| `POST`   | `/analise-texto`                 | Análise textual           |
-| `POST`   | `/analise-foto`                  | Análise de fotografia     |
-| `POST`   | `/recomendacoes`                 | Recomendações             |
-| `POST`   | `/pedidos`                       | Pedido demonstrativo      |
-| `GET`    | `/pedidos/historico`             | Histórico                 |
-| `DELETE` | `/pedidos/historico`             | Exclusão do histórico     |
-| `GET`    | `/admin/pedidos`                 | Consulta administrativa   |
+| `GET`    | `/status`                        | API status and version    |
+| `GET`    | `/produtos`                      | Listing and filters        |
+| `POST`   | `/produto`                       | Product registration       |
+| `PATCH`  | `/produto/{id}`                  | Update or reactivation |
+| `DELETE` | `/produto/{id}`                  | Logical deactivation        |
+| `POST`   | `/produtos/imagem`               | Image upload          |
+| `DELETE` | `/produtos/imagem`               | Image removal         |
+| `POST`   | `/produtos/importacao/arquivo`   | CSV/XLSX preview           |
+| `POST`   | `/produtos/importacao/ia`        | Preview through AI      |
+| `POST`   | `/produtos/importacao/confirmar` | Confirms import       |
+| `POST`   | `/perfil-pele`                   | Profile without AI             |
+| `POST`   | `/analise-texto`                 | Textual analysis           |
+| `POST`   | `/analise-foto`                  | Photograph analysis     |
+| `POST`   | `/recomendacoes`                 | Recommendations             |
+| `POST`   | `/pedidos`                       | Demonstration order      |
+| `GET`    | `/pedidos/historico`             | History                 |
+| `DELETE` | `/pedidos/historico`             | History deletion     |
+| `GET`    | `/admin/pedidos`                 | Administrative query   |
 
-O contrato completo pode ser explorado pelo Swagger:
+The complete contract can be explored through Swagger:
 
 ```text
 http://127.0.0.1:8000/docs
@@ -490,86 +490,86 @@ http://127.0.0.1:8000/docs
 
 ---
 
-## 🔐 Segurança e privacidade
+## 🔐 Security and privacy
 
-O projeto foi desenvolvido como demonstração técnica e aplicação acadêmica.
+The project was developed as a technical demonstration and academic application.
 
-Algumas decisões importantes:
+Some important decisions:
 
-* fotografias utilizadas nas análises não são armazenadas pelo projeto;
-* imagens são processadas e sanitizadas antes do envio;
-* chaves de IA permanecem exclusivamente no backend;
-* `.env` não deve ser enviado ao Git;
-* operações administrativas são destinadas ao ambiente local;
-* `APP_ENV=production` restringe operações administrativas sensíveis;
-* CORS não é utilizado como mecanismo de autenticação.
+* photographs used in analyses are not stored by the project;
+* images are processed and sanitized before sending;
+* AI keys remain exclusively in the backend;
+* `.env` must not be sent to Git;
+* administrative operations are intended for the local environment;
+* `APP_ENV=production` restricts sensitive administrative operations;
+* CORS is not used as an authentication mechanism.
 
-Para uma utilização comercial, o painel administrativo exigiria autenticação, autorização, auditoria e mecanismos adicionais de segurança.
+For commercial use, the administrative panel would require authentication, authorization, auditing and additional security mechanisms.
 
-Mais detalhes:
+More details:
 
 [docs/PRIVACIDADE_E_LIMITES.md](docs/PRIVACIDADE_E_LIMITES.md)
 
 ---
 
-## ⚠️ Limites do projeto
+## ⚠️ Project limits
 
-O Lumina Skin é uma **demonstração técnica de análise cosmética**.
+Lumina Skin is a **technical demonstration of cosmetic analysis**.
 
-Ele:
+It:
 
-* não realiza diagnóstico médico;
-* não substitui dermatologistas ou outros profissionais de saúde;
-* não processa pagamentos reais;
-* utiliza SQLite e armazenamento local;
-* foi projetado para execução local e demonstração em instância única.
+* does not perform medical diagnosis;
+* does not replace dermatologists or other health professionals;
+* does not process real payments;
+* uses SQLite and local storage;
+* was designed for local execution and demonstration in a single instance.
 
-Para múltiplas réplicas ou uso comercial, seria recomendável migrar o armazenamento para banco de dados de servidor e serviço dedicado de objetos.
+For multiple replicas or commercial use, it would be recommended to migrate storage to a server database and a dedicated object service.
 
 ---
 
-## 📚 Documentação
+## 📚 Documentation
 
-A pasta [`docs/`](docs/) contém materiais adicionais sobre:
+The [`docs/`](docs/) folder contains additional materials about:
 
-* decisões de arquitetura;
-* importação de catálogo;
-* privacidade e limites;
-* validação da aplicação;
-* integração com a API;
-* tutoriais do projeto.
+* architecture decisions;
+* catalog import;
+* privacy and limits;
+* application validation;
+* integration with the API;
+* project tutorials.
 
-Consulte também:
+See also:
 
 [CHANGELOG.md](CHANGELOG.md)
 
 ---
 
-## 🏷️ Versão
+## 🏷️ Version
 
 ### `v4.0.0`
 
-A Versão 4 representa o fechamento da arquitetura atual do projeto:
+Version 4 represents the closing of the project's current architecture:
 
-* API FastAPI;
-* Frontend Lumina;
+* FastAPI API;
+* Lumina Frontend;
 * Skin Admin web;
-* múltiplos provedores de IA;
-* importação avançada;
-* pedidos demonstrativos;
-* testes automatizados;
-* documentação;
+* multiple AI providers;
+* advanced import;
+* demonstration orders;
+* automated tests;
+* documentation;
 * CI.
 
-A aplicação permanece **100% web**, executada localmente através do navegador e do VS Code.
+The application remains **100% web**, executed locally through the browser and VS Code.
 
 ---
 
-## 👨‍💻 Autor
+## 👨‍💻 Author
 
 **Gabriel Almeida**
 
-Desenvolvido como projeto de estudo, evolução técnica e portfólio em desenvolvimento de software.
+Developed as a study project, technical evolution and portfolio in software development.
 
 <p>
   <a href="https://github.com/GabrielJalmeida">
@@ -584,5 +584,5 @@ Desenvolvido como projeto de estudo, evolução técnica e portfólio em desenvo
 </p>
 
 <p align="center">
-  IA para interpretar. Engenharia para decidir.
+  AI to interpret. Engineering to decide.
 </p>
